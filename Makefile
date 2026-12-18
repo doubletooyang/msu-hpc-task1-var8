@@ -1,7 +1,8 @@
 CXX = g++
+HOST_COMP = mpicc
 CXXFLAGS = -O2
 
-all: seq omp
+all: seq omp mpi
 
 seq: seq.cpp problem.h
 	$(CXX) $(CXXFLAGS) -o seq seq.cpp
@@ -9,5 +10,8 @@ seq: seq.cpp problem.h
 omp: omp.cpp problem.h
 	$(CXX) $(CXXFLAGS) -fopenmp -o omp omp.cpp
 
+mpi: mpi.cpp problem.h decomp.h
+	$(HOST_COMP) $(CXXFLAGS) mpi.cpp -lstdc++ -lm -o mpi
+
 clean:
-	rm -f seq omp
+	rm -f seq omp mpi
